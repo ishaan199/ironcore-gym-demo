@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #09090b;
+  --color-surface: #18181b;
+  --color-surface-hover: #27272a;
+  --color-accent: #ef4444;
+  --color-accent-hover: #dc2626;
+  --color-muted: #a1a1aa;
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-oswald), sans-serif;
+
+  --animate-fade-up: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-slow: pulseSlow 3s ease-in-out infinite;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseSlow {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(1.05);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    background-color: var(--color-background);
+    color: #f3f4f6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    width: 100%;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    color: white;
+  }
+  ::selection {
+    background-color: var(--color-accent);
+    color: white;
+  }
+}
+
+@utility section-padding {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  @variant md {
+    padding-top: 7.5rem;
+    padding-bottom: 7.5rem;
+  }
+}
+
+@utility container-custom {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @variant sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @variant lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@utility card-base {
+  background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  @variant md {
+    padding: 1.75rem;
+  }
+  &:hover {
+    border-color: rgba(239, 68, 68, 0.5);
+    background-color: var(--color-surface-hover);
+    transform: translateY(-3px);
+  }
+}
